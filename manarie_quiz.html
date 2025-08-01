@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مناري الحلوة 💘</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      background-color: #fff1f7;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .question, .section, .reward, .step2, .prize { display: none; margin-top: 30px; }
+    #celebrate { font-size: 1.3em; color: #d81b60; margin-top: 20px; font-weight: bold; }
+    input[type="text"] {
+      padding: 8px;
+      width: 60%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 100%;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💌 اختبار مناريري 💌</h1>
+
+  <div id="q1" class="question" style="display:block">
+    <p>شنو أكثر أكلة عبودي يحبها؟</p>
+    <button onclick="correct('q2','🎉 شطووورة منناريريرييي')">مناري</button>
+    <button onclick="wrong()">كوكيز</button>
+    <button onclick="wrong()">باستا</button>
+    <button onclick="wrong()">موطة</button>
+  </div>
+
+  <div id="q2" class="question">
+    <p>شنو أول شي مناري جابتلياه أشربه بالجامعة؟</p>
+    <button onclick="wrong()">مي</button>
+    <button onclick="correct('q3','🎉 فخور بيج حبيبتي الشاطررة مناريري')">ببسي</button>
+    <button onclick="wrong()">قهوة</button>
+    <button onclick="wrong()">عصير</button>
+  </div>
+
+  <div id="q3" class="question">
+    <p>من يا مطعم أكلنا بيه بيوم الأساور؟</p>
+    <button onclick="wrong()">Firefly</button>
+    <button onclick="wrong()">Bun Meats Dough</button>
+    <button onclick="correct('q4','🎉 انتي شنو شهالذكاء؟ شكدد عظيمة حبيبتي')">سوبر تشكن</button>
+    <button onclick="wrong()">تريندي تشكن</button>
+  </div>
+
+  <div id="q4" class="question">
+    <p>شنو أكثر شي عبدالله يحبه بالدنيا؟</p>
+    <button onclick="correct('final','🎉 طبعًا مناريري، حياتي كلها 💖')">مناري</button>
+    <button onclick="correct('final','🎉 طبعًا مناريري، حياتي كلها 💖')">Manarie</button>
+    <button onclick="correct('final','🎉 طبعًا مناريري، حياتي كلها 💖')">زوجته</button>
+    <button onclick="correct('final','🎉 طبعًا مناريري، حياتي كلها 💖')">أميرته الحلوة</button>
+  </div>
+
+  <div id="final" class="section">
+    <p>You solved all the questions my pretty clever princess Manarie! Are you ready for the prize?</p>
+    <button onclick="showReward()">Yes</button>
+    <button onclick="showReward()">No</button>
+  </div>
+
+  <div id="reward" class="reward">
+    <p>Before that write “I love you aboody” 💌</p>
+    <input type="text" id="loveInput1" placeholder="اكتبيها هنا" />
+    <br>
+    <button onclick="checkStep1()">استمرار</button>
+    <p id="nextStep" style="display:none; font-weight:bold; margin-top:20px;">Say it one more time 🌝❤️</p>
+    <div id="step2" class="step2">
+      <input type="text" id="loveInput2" placeholder="اكتبيها مرة ثانية" />
+      <br>
+      <button onclick="checkStep2()">استمرار</button>
+    </div>
+  </div>
+
+  <div id="prize" class="prize">
+    <h2>Here is your prize, شطورتي! 🦒💕</h2>
+    <img src="data:image/jpeg;base64,{{ BASE64_DATA_HERE }}" alt="هدية الحب" />
+    <p>اتمنى تسامحيني يروحي انتي عاللي سويته احبج موت والله 💖</p>
+  </div>
+
+  <p id="celebrate"></p>
+
+  <script>
+    function correct(nextId, msg) {
+      document.querySelector('.question[style*="block"]').style.display = 'none';
+      document.getElementById("celebrate").textContent = msg;
+      setTimeout(() => {
+        document.getElementById("celebrate").textContent = "";
+        document.getElementById(nextId).style.display = 'block';
+      }, 1500);
+    }
+
+    function wrong() {
+      const replies = [
+        "جوابب قلطط حاولي مرة الخخ ولكك 😜",
+        "ممنوع اجوبة غلطط جاوبي مرة اللخ منوراتيي 🥲",
+        "اكس غلط wrong جربي مرة اللخخ 😆"
+      ];
+      const random = replies[Math.floor(Math.random() * replies.length)];
+      alert(random);
+    }
+
+    function showReward() {
+      document.getElementById("final").style.display = 'none';
+      document.getElementById("reward").style.display = 'block';
+    }
+
+    function checkStep1() {
+      const input = document.getElementById("loveInput1").value.trim().toLowerCase();
+      if (input === "i love you aboody") {
+        document.getElementById("nextStep").style.display = 'block';
+        document.getElementById("step2").style.display = 'block';
+      } else {
+        alert("بعدج مو كاتبتها صح يروحيي حاولي مرة اللخ");
+      }
+    }
+
+    function checkStep2() {
+      const input = document.getElementById("loveInput2").value.trim().toLowerCase();
+      if (input === "i love you aboody") {
+        document.getElementById("reward").style.display = 'none';
+        document.getElementById("prize").style.display = 'block';
+      } else {
+        alert("اكتبيها نفسها يا عيوني كدامج مبرمج ميصير تغلطين حياتيي ");
+      }
+    }
+  </script>
+
+</body>
+<html.>
